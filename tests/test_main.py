@@ -1,5 +1,5 @@
 import pytest
-from main import Product, Category, Smartphone, LawnGrass
+from main import Product, Category, Smartphone, LawnGrass, BaseProduct
 
 
 @pytest.fixture(autouse=True)
@@ -183,3 +183,23 @@ def test_add_not_product():
         assert False, "Должен был быть TypeError"
     except TypeError:
         pass
+
+
+def test_mixin_prints_creation_info(capsys):
+    """Проверка, что миксин печатает информацию при создании объекта"""
+    product = Product("Смартфон", "Телефон", 50000.0, 10)
+    captured = capsys.readouterr()
+    assert "Product('Смартфон', 'Телефон', 50000.0, 10)" in captured.out
+    assert product.name == "Смартфон"
+
+
+def test_smartphone_inherits_product():
+    """Проверка, что Smartphone наследуется от Product и BaseProduct"""
+    assert issubclass(Smartphone, Product)
+    assert issubclass(Smartphone, BaseProduct)
+
+
+def test_lawngrass_inherits_product():
+    """Проверка, что LawnGrass наследуется от Product и BaseProduct"""
+    assert issubclass(LawnGrass, Product)
+    assert issubclass(LawnGrass, BaseProduct)
