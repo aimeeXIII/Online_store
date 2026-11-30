@@ -203,3 +203,23 @@ def test_lawngrass_inherits_product():
     """Проверка, что LawnGrass наследуется от Product и BaseProduct"""
     assert issubclass(LawnGrass, Product)
     assert issubclass(LawnGrass, BaseProduct)
+
+
+def test_product_zero_quantity_raises_error():
+    """Проверка, что товар с нулевым количеством вызывает ValueError"""
+    with pytest.raises(ValueError, match="Товар с нулевым количеством не может быть добавлен"):
+        Product("Бракованный товар", "Неверное количество", 1000.0, 0)
+
+
+def test_middle_price_with_products():
+    """Проверка подсчёта средней цены товаров в категории"""
+    product1 = Product("Смартфон", "Телефон", 100.0, 10)
+    product2 = Product("Ноутбук", "Компьютер", 200.0, 5)
+    category = Category("Электроника", "Гаджеты", [product1, product2])
+    assert category.middle_price() == 150.0  # (100 + 200) / 2
+
+
+def test_middle_price_empty_category():
+    """Проверка, что средняя цена пустой категории равна 0"""
+    category = Category("Пустая", "Без товаров", [])
+    assert category.middle_price() == 0
